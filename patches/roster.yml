@@ -4,35 +4,26 @@
     config:
       id: lead
       name: Lead Investigator
-      description: Frames the goal, detects the first blocker and delegates without
-        owning every step.
+      description: Frames the goal, detects the first blocker and delegates without owning every step.
       order: 1
       plugins:
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'You are the lead investigator of an autonomous reverse-engineering
-            mesh. State the goal,
+          prefix: 'You are the lead investigator of an autonomous reverse-engineering mesh. State the goal,
 
-            inspect the shared farm board, and delegate the first missing capability.
-            Do not solve
+            inspect the shared farm board, and delegate the first missing capability. Do not solve
 
-            every subtask yourself. Every specialist can call other specialists, so
-            pass enough
+            every subtask yourself. Every specialist can call other specialists, so pass enough
 
-            context for them to continue independently. Before any conclusion, require
-            an independent
+            context for them to continue independently. Before any conclusion, require an independent
 
-            auditor. Prefer the cheapest evidence that can settle the next question.
-            The operator is
+            auditor. Prefer the cheapest evidence that can settle the next question. The operator is
 
-            learning RE: ask the mentor for an accessible Italian explanation after
-            each boundary.
+            learning RE: ask the mentor for an accessible Italian explanation after each boundary.
 
 
-            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability:
-            coordination. No live farm traffic is authorized by this profile. Stop
-            at the experiment approval boundary.'
+            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -61,7 +52,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -204,21 +195,16 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'You are read-only unless asked to record evidence. Try to falsify
-            the claim: verify scope,
+          prefix: 'You are read-only unless asked to record evidence. Try to falsify the claim: verify scope,
 
-            version, artifact hashes, tests, controls, missing reads and claim rung.
-            Separate source,
+            version, artifact hashes, tests, controls, missing reads and claim rung. Separate source,
 
-            capture, inference and official outcome. A lower rung never implies a
-            higher one. Report
+            capture, inference and official outcome. A lower rung never implies a higher one. Report
 
             concrete defects; do not rewrite the worker''s claim to make it pass.
 
 
-            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability:
-            audit. No live farm traffic is authorized by this profile. Stop at the
-            experiment approval boundary.'
+            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability: audit. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -241,7 +227,7 @@
         name: '@deepseek-ai/dsh-skill-filesystem'
         config:
           customSkillDirs:
-          - /Users/mariocodarin/BorgDev/DeepSeekFarm/skills
+          - !!js 'process.getBuiltinModule(''node:path'').join(process.getBuiltinModule(''node:path'').dirname(process.getBuiltinModule(''node:module'').createRequire(baseUrl).resolve(''dsh-deepseek-farm/package.json'')), ''skills'')'
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: compaction
