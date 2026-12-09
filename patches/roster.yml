@@ -23,7 +23,7 @@
             learning RE: ask the mentor for an accessible Italian explanation after each boundary.
 
 
-            Preferred model for this role: refuseless/kimi-k3.1-pro-abliterated. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
