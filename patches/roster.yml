@@ -68,6 +68,12 @@
         config:
         - id: compaction-basic
           name: '@deepseek-ai/dsh-compaction-basic'
+          config:
+            modelPolicies:
+            - provider: neuralwatt
+              model: deepseek-v4.1-flash
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
         - id: command-compact
           name: '@deepseek-ai/dsh-command-compact'
         - id: tool-result-pruner
@@ -239,6 +245,12 @@
         config:
         - id: compaction-basic
           name: '@deepseek-ai/dsh-compaction-basic'
+          config:
+            modelPolicies:
+            - provider: neuralwatt
+              model: deepseek-v4.1-flash
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
         - id: command-compact
           name: '@deepseek-ai/dsh-command-compact'
         - id: tool-result-pruner
