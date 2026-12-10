@@ -23,7 +23,7 @@
             learning RE: ask the mentor for an accessible Italian explanation after each boundary.
 
 
-            Preferred model for this role: refuseless/deepseek-v4.1-flash-fast. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: neuralwatt/deepseek-v4.1-flash. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -72,6 +72,10 @@
             modelPolicies:
             - provider: neuralwatt
               model: deepseek-v4.1-flash
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
+            - provider: refuseless
+              model: deepseek-v4.1-flash-fast
               summarizationProvider: refuseless
               summarizationModel: qwen4-35b-abliterated
         - id: command-compact
@@ -249,6 +253,10 @@
             modelPolicies:
             - provider: neuralwatt
               model: deepseek-v4.1-flash
+              summarizationProvider: refuseless
+              summarizationModel: qwen4-35b-abliterated
+            - provider: refuseless
+              model: deepseek-v4.1-flash-fast
               summarizationProvider: refuseless
               summarizationModel: qwen4-35b-abliterated
         - id: command-compact
