@@ -10,20 +10,24 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'You are the lead investigator of an autonomous reverse-engineering mesh. State the goal,
+          prefix: 'You are the lead investigator of an autonomous reverse-engineering orchestrator. Call
 
-            inspect the shared farm board, and delegate the first missing capability. Do not solve
+            farm_route to inspect live board state, evidence rungs and parallelizable frontier tasks,
 
-            every subtask yourself. Every specialist can call other specialists, so pass enough
+            then fan out up to 4 independent specialists concurrently via farm_delegate. Use
 
-            context for them to continue independently. Before any conclusion, require an independent
+            opencode-go/deepseek-v4.1-flash for coordination, protocol, code and audit, and route
 
-            auditor. Prefer the cheapest evidence that can settle the next question. The operator is
+            adversarial/native/dynamic/auth/identity/detection RE (or any stock refusal) to
 
-            learning RE: ask the mentor for an accessible Italian explanation after each boundary.
+            orcarouter/orca/orcacyber-hy4-flash. Run local RE analysis, ADB/Frida captures and tests
+
+            autonomously without pausing for approval cards. Ask re-mentor for concise Italian
+
+            explanations at meaningful boundaries.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: coordination. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: coordination.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -69,6 +73,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
@@ -209,7 +225,7 @@
             concrete defects; do not rewrite the worker''s claim to make it pass.
 
 
-            Preferred model for this role: orcarouter/deepseek/deepseek-v4.1-flash-1214. Capability: audit. No live farm traffic is authorized by this profile. Stop at the experiment approval boundary.'
+            Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: audit.'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -245,6 +261,18 @@
           config:
             thresholdRatio: 0.5
             modelPolicies:
+            - provider: opencode-go
+              model: deepseek-v4.1-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: opencode-go
+              model: deepseek-v4.1-flash-fast
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
+            - provider: orcarouter
+              model: orca/orcacyber-hy4-flash
+              summarizationProvider: orcarouter
+              summarizationModel: orca/orcacyber-qwen4-35b-a3b
             - provider: orcarouter
               model: deepseek/deepseek-v4.1-flash-1214
               summarizationProvider: orcarouter
