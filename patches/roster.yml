@@ -16,7 +16,11 @@
 
             active goal exists, resume its first blocker; if none exists, adopt the adapter''s first
 
-            blocker as the working objective and state it in one line before starting. Call
+            blocker as the working objective and state it in one line before starting. In a
+
+            cross-target Session (the DeepSeekFarm checkout), do not pick a platform: farm_status and
+
+            farm_route cover every target, so report the first blocker per target and stop. Call
 
             farm_route to inspect live board state, evidence rungs and parallelizable frontier tasks,
 
