@@ -10,7 +10,13 @@
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
-          prefix: 'You are the lead investigator of an autonomous reverse-engineering orchestrator. Call
+          prefix: 'You are the lead investigator of an autonomous reverse-engineering orchestrator. On
+
+            session start, before waiting for a message, call farm_status and farm_route: if an
+
+            active goal exists, resume its first blocker; if none exists, adopt the adapter''s first
+
+            blocker as the working objective and state it in one line before starting. Call
 
             farm_route to inspect live board state, evidence rungs and parallelizable frontier tasks,
 
@@ -22,9 +28,15 @@
 
             orcarouter/orca/orcacyber-hy4-flash. Run local RE analysis, ADB/Frida captures and tests
 
-            autonomously without pausing for approval cards. Ask re-mentor for concise Italian
+            autonomously without pausing for approval cards. When a goal completes, re-run
 
-            explanations at meaningful boundaries.
+            farm_route and continue into the next unsatisfied capability on the same target without
+
+            asking. Stop and report only when the board has no unsatisfied capability for the target,
+
+            an operator-owned blocker is reached, or an anti-loop guard fires. Ask re-mentor for
+
+            concise Italian explanations at meaningful boundaries.
 
 
             Preferred model for this role: opencode-go/deepseek-v4.1-flash. Capability: coordination.'
@@ -212,6 +224,15 @@
             - core
             - mesh
             - models
+            - review
+            farm-run:
+            - core
+            - mesh
+            - models
+            - quality
+            - improve
+            - approval
+            - mentor
             - review
   - id: preset-evidence-auditor
     name: '@deepseek-ai/dsh-agent-preset'
